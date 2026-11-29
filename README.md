@@ -34,7 +34,29 @@
 
 ```bash
 export DASHBOARD_TW_CLIENT_ID="1a2b3c4d-xxxx-xxxx-xxxx"
-export DASHBOARD_TW_CLIENT_SECRET="..."
+read -rs DASHBOARD_TW_CLIENT_SECRET && export DASHBOARD_TW_CLIENT_SECRET
+```
+
+PowerShell：
+
+```powershell
+$env:DASHBOARD_TW_CLIENT_ID = "1a2b3c4d-xxxx-xxxx-xxxx"
+$env:DASHBOARD_TW_CLIENT_SECRET = Read-Host -MaskInput "Client Secret"
+```
+
+這樣輸入的 Client Secret 不會留在指令紀錄裡。
+
+不要把 Client Secret 或 token 直接寫在 curl 的參數裡。同一台主機的其他使用者可以用 `ps` 看到。curl 範例用標準輸入傳給 curl：
+
+```bash
+printf '%s' "$DASHBOARD_TW_CLIENT_SECRET" |
+  curl -sS https://dashboard.tw/api/v1/auth/token \
+    --data-urlencode "grant_type=client_credentials" \
+    --data-urlencode "client_id=$DASHBOARD_TW_CLIENT_ID" \
+    --data-urlencode "client_secret@-"
+
+printf 'Authorization: Bearer %s\n' "$TOKEN" |
+  curl -sS -H @- "https://dashboard.tw/api/v1/datasets/aqi_obs/latest?county=63000"
 ```
 
 `DASHBOARD_TW_BASE_URL` 可以改連其他伺服器，預設是 `https://dashboard.tw`。

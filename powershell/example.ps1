@@ -2,7 +2,7 @@
 #
 # 用法：
 #   $env:DASHBOARD_TW_CLIENT_ID = "1a2b3c4d-xxxx-xxxx-xxxx"
-#   $env:DASHBOARD_TW_CLIENT_SECRET = "..."
+#   $env:DASHBOARD_TW_CLIENT_SECRET = Read-Host -MaskInput "Client Secret"
 #   ./example.ps1
 
 $ErrorActionPreference = 'Stop'
